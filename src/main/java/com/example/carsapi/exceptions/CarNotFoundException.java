@@ -1,0 +1,11 @@
+package com.example.carsapi.exceptions;
+
+public class CarNotFoundException extends RuntimeException
+{
+
+    public CarNotFoundException(int id)
+    {
+        super("Car with id " + id + " not found");
+    }
+}
+
