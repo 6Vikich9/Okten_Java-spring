@@ -6,6 +6,7 @@ import com.example.carsapi.services.CarService;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -54,7 +55,12 @@ public class CarController {
 
     @GetMapping("/producer/{value}")
     @JsonView(Views.Level2.class)
-    public ResponseEntity<List<Car>> getCarsByProducer(@PathVariable("value") String producer) {
-        return new ResponseEntity<>(carService.findByProducer(producer), HttpStatus.OK);
+    public ResponseEntity<List<Car>> getCarsByProducer(
+            @PathVariable("value") @NotBlank String producer) {
+
+        return new ResponseEntity<>(
+                carService.findByProducer(producer),
+                HttpStatus.OK
+        );
     }
 }

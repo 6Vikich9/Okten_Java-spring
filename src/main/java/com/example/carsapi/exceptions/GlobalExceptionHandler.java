@@ -25,7 +25,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<Map<String, String>> handleParams(HandlerMethodValidationException e) {
-        return error(HttpStatus.BAD_REQUEST, "id and power must be more than 0");
+        return error(HttpStatus.BAD_REQUEST, "Invalid request parameters");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
